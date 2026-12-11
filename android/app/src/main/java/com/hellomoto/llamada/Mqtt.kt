@@ -35,7 +35,7 @@ object Mqtt {
 
     private val seen = LinkedHashSet<String>()
 
-    @Volatile var onCommand: ((String) -> Unit)? = null
+    @Volatile var onCommand: ((String, Int) -> Unit)? = null
 
     fun randomId(): String = UUID.randomUUID().toString().replace("-", "").take(8)
 
@@ -117,7 +117,7 @@ object Mqtt {
             }
         }
         val cmd = d.optString("cmd", "")
-        if (cmd.isNotEmpty()) onCommand?.invoke(cmd)
+        if (cmd.isNotEmpty()) onCommand?.invoke(cmd, d.optInt("a", 1))
     }
 
     private fun publish(topic: String, o: JSONObject) {

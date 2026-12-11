@@ -67,7 +67,7 @@ class CallActivity : Activity(), CallController.Ui {
             finish()
             return
         }
-        name.text = Prefs.nombre(this)
+        name.text = CallController.nom()
         sub.text = text
         btns.visibility = if (state == CallController.State.RINGING) View.VISIBLE else View.INVISIBLE
     }

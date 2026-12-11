@@ -63,9 +63,9 @@ class ListenerService : Service() {
                 acquire()
             }
 
-        Mqtt.onCommand = { cmd ->
+        Mqtt.onCommand = { cmd, a ->
             when (cmd) {
-                "ring" -> CallController.incoming(applicationContext)
+                "ring" -> CallController.incoming(applicationContext, n = a)
                 "stop" -> CallController.remoteStop()
             }
         }

@@ -25,13 +25,21 @@ object CallController {
     var ui: Ui? = null
 
     private const val NOTIF_CALL = 2
+
+    /** Les tres trucades: qui truca i l'àudio que sona en contestar. */
+    private val NOMS = listOf("Dr. House", "Dr. Consum", "Dr. Villarroya")
+    private val VEUS = listOf(R.raw.voz1, R.raw.voz2, R.raw.voz3)
+    @Volatile var actual = 1
+        private set
+
+    fun nom(): String = NOMS[actual - 1]
     private val h = Handler(Looper.getMainLooper())
     private var ctx: Context? = null
     private var ring: MediaPlayer? = null
     private var voz: MediaPlayer? = null
     private var testing = false
 
-    private val reRing = Runnable { ctx?.let { incoming(it, testing) } }
+    private val reRing = Runnable { ctx?.let { incoming(it, testing, actual) } }
     private val endLater = Runnable { end("llamada finalizada") }
     private val toIdle = Runnable { if (state == State.ENDED) set(State.IDLE, "") }
 
@@ -45,8 +53,9 @@ object CallController {
         ui?.render(s, t)
     }
 
-    fun incoming(c: Context, test: Boolean = false): Unit = onMain {
+    fun incoming(c: Context, test: Boolean = false, n: Int = 1): Unit = onMain {
         if (state == State.RINGING || state == State.ACTIVE) return@onMain
+        actual = n.coerceIn(1, NOMS.size)
         val app = c.applicationContext
         ctx = app
         testing = test
@@ -66,7 +75,7 @@ object CallController {
         stopRing(app)
         set(State.ACTIVE, "en llamada…")
         Mqtt.evt("answered")
-        voz = player(app, R.raw.voz, false)
+        voz = player(app, VEUS[actual - 1], false)
         val p = voz
         if (p == null) {
             end("llamada finalizada")
@@ -151,7 +160,7 @@ object CallController {
         )
         val n = Notification.Builder(c, Notifs.CH_CALL)
             .setSmallIcon(android.R.drawable.sym_call_incoming)
-            .setContentTitle(Prefs.nombre(c))
+            .setContentTitle(nom())
             .setContentText("Llamada entrante")
             .setCategory(Notification.CATEGORY_CALL)
             .setVisibility(Notification.VISIBILITY_PUBLIC)

@@ -28,7 +28,6 @@ class MainActivity : Activity() {
 
     private val h = Handler(Looper.getMainLooper())
     private lateinit var code: EditText
-    private lateinit var nombre: EditText
     private lateinit var toggle: Button
     private lateinit var status: TextView
     private val permButtons = mutableListOf<Pair<Button, Perm>>()
@@ -85,7 +84,6 @@ class MainActivity : Activity() {
     private fun save() {
         val c = code.text.toString().trim().ifEmpty { "hellomoto2026" }
         Prefs.setCode(this, c)
-        Prefs.setNombre(this, nombre.text.toString().trim().ifEmpty { "Dr. House" })
     }
 
     private fun open(action: String) {
@@ -145,12 +143,6 @@ class MainActivity : Activity() {
         }
         col.addView(code, LinearLayout.LayoutParams(match, wrap))
 
-        text("Quién llama", 14f, bold = true, top = 12)
-        nombre = EditText(this).apply {
-            setText(Prefs.nombre(this@MainActivity))
-            isSingleLine = true
-        }
-        col.addView(nombre, LinearLayout.LayoutParams(match, wrap))
 
         toggle = button("Activar: dejar lista", top = 20) {
             save()
@@ -163,9 +155,11 @@ class MainActivity : Activity() {
             }
             h.postDelayed({ refresh() }, 300)
         }
-        button("Probar llamada ahora") {
-            save()
-            CallController.incoming(this, test = true)
+        listOf("Dr. House", "Dr. Consum", "Dr. Villarroya").forEachIndexed { i, nom ->
+            button("Probar llamada ${i + 1}: $nom") {
+                save()
+                CallController.incoming(this, test = true, n = i + 1)
+            }
         }
         button("Aplicar código nuevo") {
             save()
