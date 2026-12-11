@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - 'android/**'
-      - 'audio.mp3*'
+      - 'audio*'
       - 'tono.mp3*'
       - 'icon-192.png'
       - '.github/workflows/android.yml'
@@ -42,7 +42,9 @@ jobs:
       - name: Copiar audio, tono e icono del repositorio
         run: |
           mkdir -p android/app/src/main/res/raw android/app/src/main/res/drawable
-          cp "$(ls audio.mp3* | head -1)" android/app/src/main/res/raw/voz.mp3
+          cp "$(ls audio.mp3* | head -1)" android/app/src/main/res/raw/voz1.mp3
+          cp "$(ls audio2.mp3* | head -1)" android/app/src/main/res/raw/voz2.mp3
+          cp "$(ls audio3.mp3* | head -1)" android/app/src/main/res/raw/voz3.mp3
           cp "$(ls tono.mp3* | head -1)" android/app/src/main/res/raw/tono.mp3
           cp icon-192.png android/app/src/main/res/drawable/ic_launcher.png
 
