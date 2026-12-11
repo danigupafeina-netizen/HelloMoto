@@ -45,7 +45,7 @@ object CallController {
         ui?.render(s, t)
     }
 
-    fun incoming(c: Context, test: Boolean = false) = onMain {
+    fun incoming(c: Context, test: Boolean = false): Unit = onMain {
         if (state == State.RINGING || state == State.ACTIVE) return@onMain
         val app = c.applicationContext
         ctx = app
@@ -60,7 +60,7 @@ object CallController {
         Mqtt.evt("ringing")
     }
 
-    fun answer() = onMain {
+    fun answer(): Unit = onMain {
         if (state != State.RINGING) return@onMain
         val app = ctx ?: return@onMain
         stopRing(app)
@@ -76,7 +76,7 @@ object CallController {
         }
     }
 
-    fun decline() = onMain {
+    fun decline(): Unit = onMain {
         if (state != State.RINGING) return@onMain
         val app = ctx ?: return@onMain
         stopRing(app)
@@ -87,13 +87,13 @@ object CallController {
     }
 
     /** Orden «Cortar llamada» del mando. */
-    fun remoteStop() = onMain {
+    fun remoteStop(): Unit = onMain {
         if (state == State.RINGING || state == State.ACTIVE || state == State.DECLINED) {
             end("llamada finalizada")
         }
     }
 
-    fun end(t: String) = onMain {
+    fun end(t: String): Unit = onMain {
         h.removeCallbacks(reRing)
         h.removeCallbacks(endLater)
         ctx?.let { stopRing(it) }
