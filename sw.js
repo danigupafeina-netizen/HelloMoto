@@ -1,4 +1,4 @@
-const C='hmoto-v6';
+const C='hmoto-v7';
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js']).catch(()=>{})));
   self.skipWaiting();

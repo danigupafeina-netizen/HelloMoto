@@ -39,7 +39,7 @@ button.sec{background:var(--mut)}
 .rb.no{background:var(--no)}
 @keyframes pulse{50%{transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.rb.ok{animation:none}}
-#big{height:46vh;font-size:1.8rem;background:var(--ok);border-radius:28px}
+.big{height:15vh;font-size:1.5rem;background:var(--ok);border-radius:24px;margin-top:12px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
 </head>
@@ -99,7 +99,9 @@ button.sec{background:var(--mut)}
   <div class="card">
     <h1>Mando</h1>
     <p id="tabInfo">Buscando la tablet…</p>
-    <button id="big">Hacer sonar la tablet</button>
+    <button class="big" data-a="1">📞 Trucada 1 · Dr. House</button>
+    <button class="big" data-a="2">📞 Trucada 2 · Dr. Consum</button>
+    <button class="big" data-a="3">📞 Trucada 3 · Dr. Villarroya</button>
     <button id="stopBtn" class="sec">Cortar llamada</button>
     <button id="chrole2" class="sec">Cambiar de papel</button>
     <p id="status"></p>
@@ -178,11 +180,11 @@ function startRemote(){
   },m=>{srvInfo=m;render()});
   setInterval(render,2000);
 }
-function cmd(c){
-  if(anyConn()){pub(BASE()+'/cmd',{cmd:c,m:uid()});return true}
+function cmd(c,a){
+  if(anyConn()){pub(BASE()+'/cmd',{cmd:c,a:a||1,m:uid()});return true}
   $('status').textContent='Sin conexión con el servidor.';return false;
 }
-$('big').onclick=()=>{if(cmd('ring'))$('status').textContent='Orden enviada…'};
+document.querySelectorAll('.big').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;if(cmd('ring',a))$('status').textContent='Trucada '+a+' enviada…'});
 $('stopBtn').onclick=()=>{cmd('stop')};
 
 /* ---------- configuración guardada ---------- */
