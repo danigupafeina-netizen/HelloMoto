@@ -1,0 +1,89 @@
+{
+  "titol": "El mòbil de l'Àlex",
+  "jo": "Àlex",
+  "xats": {
+    "Los Machotes": { "grup": true, "icona": "🦍" },
+    "Mama": { "icona": "👩" },
+    "Papa": { "icona": "👨" },
+    "Família 🏠": { "grup": true, "icona": "🏠" },
+    "Pol": { "icona": "🧢" }
+  },
+  "fases": [
+    {
+      "id": "IC1",
+      "nom": "IC1 · PAM! Prepara't amb mi",
+      "items": [
+        { "grups": [1], "tipus": "xat", "xat": "Los Machotes", "de": "Biel", "text": "Tios, quin desodorant feu servir? 🤔", "espera": 2 },
+        { "grups": [1], "tipus": "xat", "xat": "Los Machotes", "de": "Pol", "text": "Jo l'AXE de tota la vida 🔥" },
+        { "grups": [1], "tipus": "xat", "xat": "Los Machotes", "de": "Oriol", "text": "AXE també, fa una olor que flipes" },
+        { "grups": [1], "tipus": "xat", "xat": "Los Machotes", "de": "Biel", "text": "Mireu, està d'oferta 👇\n🔗 tenda-online.cat/axe-pack-3x2" },
+        { "grups": [1], "tipus": "xat", "xat": "Los Machotes", "de": "jo", "text": "Doncs me'l pillo jo també 😎" },
+        { "grups": [1], "tipus": "post", "autor": "curlyplex", "imatge": "curly_anunci.jpg", "text": "El meu secret per uns rínxols de 10 🌀 Gel 100% natural, et canvia el cabell en una setmana! Codi PLEX20 👀", "likes": 23540, "magrada": true, "comentaris": [["laia.fit", "Ostres, el necessito!!"], ["jan_99", "Funciona amb el cabell llis?"], ["curlyplex", "@jan_99 Amb qualsevol tipus de cabell 😉"]] },
+
+        { "grups": [2], "tipus": "post", "autor": "marc.style", "imatge": "ulleres_1.jpg", "text": "Summer vibes ☀️🕶️ #style", "likes": 184300, "magrada": true, "comentaris": [["alex.fit.bcn", "Quines ulleres més guapes 🔥"], ["nuri_22", "On són??"]], "espera": 2 },
+        { "grups": [2], "tipus": "post", "autor": "marc.style", "imatge": "ulleres_2.jpg", "text": "Mateixes ulleres, nou look 😎", "likes": 201050, "magrada": true, "comentaris": [["alex.fit.bcn", "Me les compraré igualetes"]] },
+        { "grups": [2], "tipus": "popup", "app": "Temps", "icona": "☀️", "titol": "Avui fa sol", "text": "Assolellat tot el dia · 31 °C\nÍndex UV 9: molt alt. Protegeix-te la pell i els ulls.", "imatge": "temps_sol.jpg" },
+
+        { "grups": [3], "tipus": "post", "autor": "alex.fit.bcn", "meu": true, "imatge": "esmorzar.jpg", "text": "Esmorzar fit abans de l'insti 🥣💪 Sempre mirant la taula nutricional!", "likes": 41, "vistes": 213, "comentaris": [["pol.ribes", "Bestiaa 💪"]], "espera": 2 },
+        { "grups": [3], "tipus": "post", "autor": "fitfood.coach", "imatge": "etiqueta.jpg", "text": "Si no llegeixes l'etiqueta, no saps què menges 🔍 Proteïna, sucres, al·lèrgens... #fitfood", "likes": 58200, "magrada": true, "comentaris": [["alex.fit.bcn", "Jo sempre la miro!"]] },
+        { "grups": [3], "tipus": "post", "autor": "alex.fit.bcn", "meu": true, "imatge": "entreno.jpg", "text": "Dia de cames 🦵🔥 #nopainnogain", "likes": 37, "vistes": 190, "comentaris": [] }
+      ]
+    },
+    {
+      "id": "IC2",
+      "nom": "IC2 · CALE! Camí a l'escola",
+      "items": [
+        { "tipus": "video", "titol": "Consulta amb el metge", "video": "video_ic2.mp4", "espera": 1 },
+
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "Mama", "text": "I treu-te els auriculars quan et parlo! 🎧 T'acabaràs quedant sord!", "espera": 3 },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "jo", "text": "Mama, puc anar aquesta tarda al centre comercial i al McDonald's?" },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "Mama", "text": "Al centre comercial? Però si a tu no t'agrada gens." },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "jo", "text": "Ja, però hi va tothom..." },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "Mama", "text": "Si hi vols anar que sigui perquè et ve de gust a tu, no perquè ho faci tothom." },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "jo", "text": "D'acord." },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "Mama", "text": "Saps perfectament que a la família tampoc ens agrada consumir en aquest tipus d'establiments. Però si em promets que serà una excepció, et podem deixar anar..." },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "jo", "text": "Gràcies, mare! ❤️" },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "Mama", "text": "Se m'havia oblidat, recorda que després de l'escola has d'anar a comprar al mercat. Mira bé que siguin les peres de Lleida que estan d'oferta avui 🍐", "espera": 5 },
+        { "grups": [1], "tipus": "xat", "xat": "Mama", "de": "Mama", "foto": "peres_oferta.jpg" },
+
+        { "grups": [2], "tipus": "xat", "xat": "Los Machotes", "de": "Oriol", "text": "Quedem aquesta tarda? Centre comercial i després McDonald's? 🍔", "espera": 3 },
+        { "grups": [2], "tipus": "xat", "xat": "Los Machotes", "de": "Pol", "text": "Jo hi vaig!" },
+        { "grups": [2], "tipus": "xat", "xat": "Los Machotes", "de": "Biel", "text": "Va, que hi anem tots 🙌" },
+        { "grups": [2], "tipus": "xat", "xat": "Los Machotes", "de": "jo", "text": "Jo ja veurem..." },
+        { "grups": [2], "tipus": "xat", "xat": "Los Machotes", "de": "Biel", "foto": "vambes.jpg", "text": "Ja les tinc!! 🔥👟" },
+        { "grups": [2], "tipus": "xat", "xat": "Los Machotes", "de": "Pol", "text": "Mitja classe les porta ja 😂" },
+        { "grups": [2], "tipus": "post", "autor": "biel.tk", "imatge": "colla_vambes.jpg", "text": "La colla uniformada 👟👟👟👟", "likes": 96, "magrada": true, "comentaris": [["alex.fit.bcn", "Jo també les vull 😭"], ["oriol_m", "Eiii qui falta? 😂"]] },
+        { "grups": [2], "tipus": "post", "autor": "curlyplex", "imatge": "curly_promo.jpg", "text": "ÚLTIMES UNITATS 🌀 Sé que molts m'ho heu preguntat: el pack Mètode Curly amb el meu codi PLEX20 ⏳", "likes": 31200, "magrada": true, "comentaris": [["alex.fit.bcn", "M'ho estic pensant... 🤔"]] },
+        { "grups": [2], "tipus": "popup", "app": "Temps d'ús", "icona": "🎮", "titol": "Resum d'avui", "text": "Arena Rush: 1 h 25 min jugant al bus aquesta setmana", "imatge": "temps_joc.jpg" },
+
+        { "grups": [3], "tipus": "popup", "app": "Arena Rush", "icona": "📢", "titol": "Anunci", "text": "CANVIA EL TEU COS EN NOMÉS DUES SETMANES! OFERTA FLASH · CODI DE DESCOMPTE · NOMÉS 24 H", "imatge": "anunci_proteina.jpg", "espera": 3 },
+        { "grups": [3], "tipus": "post", "autor": "alex.fit.bcn", "meu": true, "imatge": "selfie_gym.jpg", "text": "Nou PR al gym 💪 Doneu-li amor ❤️", "likes": 23, "vistes": 154, "comentaris": [["pol.ribes", "Màquina!"]] },
+        { "grups": [3], "tipus": "popup", "app": "Xarxa", "icona": "❤️", "titol": "27 notificacions noves", "text": "A 12 persones els agrada la teva publicació · 154 visualitzacions · 3 nous seguidors" },
+        { "grups": [3], "tipus": "popup", "app": "Instafollow", "icona": "📈", "titol": "Descobreix qui visita el teu perfil!", "text": "Per continuar, Instafollow necessita: telèfon, nom i cognoms, adreça de casa i ubicació en temps real.", "imatge": "instafollow.jpg" },
+        { "grups": [3], "tipus": "popup", "app": "Temps de pantalla", "icona": "⏱️", "titol": "Ahir: 7 h 42 min", "text": "Xarxa 4 h 10 min · Arena Rush 1 h 55 min · Clips 1 h 37 min", "imatge": "temps_pantalla.jpg" }
+      ]
+    },
+    {
+      "id": "IC3",
+      "nom": "IC3 · DMMD. Déu meu, em desmaio!",
+      "items": [
+        { "grups": [1], "tipus": "xat", "xat": "Papa", "de": "Papa", "text": "Aquest mes tampoc posarem l'aire condicionat. La factura de la llum ha vingut altíssima 😓", "espera": 2 },
+        { "grups": [1], "tipus": "xat", "xat": "Família 🏠", "de": "jo", "text": "Aquesta nit no he pogut dormir gaire... feia una calor horrible 🥵" },
+        { "grups": [1], "tipus": "xat", "xat": "Família 🏠", "de": "Mama", "text": "Ja ho sé, fill. Avui deixarem la finestra oberta." },
+        { "grups": [1], "tipus": "xat", "xat": "Família 🏠", "de": "Papa", "text": "He mirat ventiladors però són massa cars 😕", "foto": "ventilador.jpg" },
+
+        { "grups": [2], "tipus": "clip", "autor": "dani.gymbro", "video": "clip_aigua.mp4", "text": "L'aigua no hidrata 💧❌ Us ho dic jo", "likes": 88400, "comentaris": [["alex.fit.bcn", "Sabia que no calia beure tanta aigua!"], ["marta.nutri", "Això és fals, la hidratació és clau"]], "espera": 2 },
+        { "grups": [2], "tipus": "clip", "autor": "dani.gymbro", "video": "clip_disciplina.mp4", "text": "Si tens disciplina, no paris mai d'entrenar 🔥", "likes": 152300, "magrada": true, "comentaris": [["power.joan", "Si abandones és perquè no t'esforces prou"], ["alex.fit.bcn", "💯💯"]] },
+        { "grups": [2], "tipus": "story", "autor": "dani.gymbro", "imatge": "story_3h.jpg" },
+        { "grups": [2], "tipus": "story", "autor": "dani.gymbro", "imatge": "story_nopain.jpg" },
+        { "grups": [2], "tipus": "xat", "xat": "Pol", "de": "Pol", "text": "Avui a EF fem el test de resistència al pati 🏃" },
+        { "grups": [2], "tipus": "xat", "xat": "Pol", "de": "jo", "text": "Uf, estic rebentat i encara no he begut res" },
+        { "grups": [2], "tipus": "xat", "xat": "Pol", "de": "Pol", "text": "No em diguis que t'aturaràs ara 😤" },
+
+        { "grups": [3], "tipus": "popup", "app": "Alerta", "icona": "⚠️", "titol": "Alerta per calor", "text": "Avui fins a 38 °C. Evita l'exercici físic a les hores centrals del dia i beu aigua sovint.", "imatge": "alerta_calor.jpg", "espera": 2 },
+        { "grups": [3], "tipus": "popup", "app": "Notícies", "icona": "📰", "titol": "Onada de calor excepcional", "text": "Les temperatures superaran els 38 °C en bona part del país durant els pròxims dies.", "imatge": "noticia_calor.jpg" },
+        { "grups": [3], "tipus": "popup", "app": "Temps", "icona": "🌡️", "titol": "Avui · màx. 38 °C", "text": "12:00 → 36 °C · 13:00 → 38 °C · Sol intens", "imatge": "temps_38.jpg" }
+      ]
+    }
+  ]
+}
