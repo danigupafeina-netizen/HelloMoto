@@ -115,6 +115,7 @@ class MainActivity : Activity() {
         }.also { col.addView(it, LinearLayout.LayoutParams(match, wrap).apply { topMargin = dp(top) }) }
 
         text("Configuració del mòbil", 24f, bold = true)
+        text("Pas 1: tria el grup. Pas 2: dona els permisos (a baix). Pas 3: prem «Activar».", 15f, bold = true, top = 6)
         text("Tria el grup d'aquesta tablet i activa-la. Després tanca aquesta pantalla: els jugadors veuran el mòbil de l'Àlex.", 15f, top = 8)
 
         text("Grup d'aquesta tablet", 14f, bold = true, top = 20)

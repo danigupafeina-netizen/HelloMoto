@@ -20,6 +20,8 @@ class HomeActivity : Base() {
     override fun onResume() {
         super.onResume()
         h.postDelayed(tic, 30_000)
+        // Si encara no s'ha activat, obrim directament la configuració
+        if (!Prefs.enabled(this)) obre(MainActivity::class.java)
     }
 
     override fun onPause() {
