@@ -1,6 +1,6 @@
-const C='hmoto-v1';
+const C='hmoto-v6';
 self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js']).catch(()=>{})));
+  e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js']).catch(()=>{})));
   self.skipWaiting();
 });
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
