@@ -1,0 +1,7 @@
+.gradle/
+build/
+app/build/
+local.properties
+# Els copia GitHub Actions des de la carpeta mobil/
+app/src/main/assets/
+app/src/main/res/drawable/ic_launcher.png
