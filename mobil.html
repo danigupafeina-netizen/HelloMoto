@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comandament · Mòbil de l'Àlex</title>
+<meta name="theme-color" content="#1F6F62">
+<style>
+:root{--bg:#f2f2f5;--fg:#16161a;--card:#fff;--mut:#6b6b76;--ok:#1F6F62;--no:#e5484d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121216;--fg:#f2f2f5;--card:#1c1c22;--mut:#9a9aa6}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
+.card{background:var(--card);border-radius:18px;padding:16px;max-width:560px;margin:0 auto 14px}
+h1{font-size:1.3rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:0 0 10px}
+p{color:var(--mut);margin:0 0 10px;line-height:1.4}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--mut);background:transparent;color:var(--fg);font-size:1rem}
+button{font:inherit;border:0;border-radius:12px;padding:14px 10px;background:var(--ok);color:#fff;font-weight:700;cursor:pointer}
+button.sec{background:var(--mut)}
+button.no{background:var(--no)}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin-top:8px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{border-radius:12px;padding:10px;text-align:center;font-weight:700;background:var(--bg)}
+.tab small{display:block;font-weight:400;color:var(--mut);margin-top:4px}
+.on{outline:3px solid #25b24a}
+#log{font-size:.9rem;color:var(--mut);max-height:180px;overflow:auto;white-space:pre-line}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+</head>
+<body>
+<div class="card">
+  <h1>📱 Mòbil de l'Àlex · Comandament</h1>
+  <p>Cada fase envia a les tablets els missatges, vídeos i pop-ups que els toquen. Cada tablet només rep els del seu grup.</p>
+  <div class="tabs" id="tabs"></div>
+  <p id="conn" style="margin-top:10px;font-size:.85rem"></p>
+</div>
+
+<div class="card" id="fases"><h2>Fases</h2><p>«Tots» envia la fase a les tres tablets. G1, G2 i G3 l'envien només a aquell grup.</p></div>
+
+<div class="card">
+  <h2>Tornar a començar</h2>
+  <p>Esborra tot el que ha arribat a les tablets (per a la sessió següent).</p>
+  <button class="no" id="reset" style="width:100%">Esborrar les 3 tablets</button>
+</div>
+
+<div class="card">
+  <h2>Registre</h2>
+  <div id="log"></div>
+</div>
+
+<div class="card">
+  <label for="code" style="font-weight:600">Codi de la sala</label>
+  <input id="code" type="text" value="hellomoto2026" autocapitalize="off" autocomplete="off">
+  <p style="margin-top:8px;font-size:.85rem">Ha de ser el mateix que a les tablets. Si el canvies, recarrega la pàgina.</p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const LS=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const LSset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+$('code').value=LS('code')||'hellomoto2026';
+$('code').oninput=()=>LSset('code',$('code').value);
+const BASE=()=>'hmob/'+($('code').value||'sala').toLowerCase().replace(/[^a-z0-9]/g,'');
+const uid=()=>Math.random().toString(36).slice(2,10);
+const log=t=>{const d=new Date();$('log').textContent=d.toTimeString().slice(0,8)+'  '+t+'\n'+$('log').textContent};
+
+/* estat de les tablets */
+const tabs={};
+function renderTabs(){
+  $('tabs').innerHTML='';
+  for(const g of [1,2,3]){
+    const t=Object.values(tabs).filter(x=>x.g===g&&Date.now()-x.t<10000);
+    const d=document.createElement('div');d.className='tab'+(t.length?' on':'');
+    d.innerHTML='Grup '+g+'<small>'+(t.length?('connectada'+(t[0].estat?' · '+t[0].estat:'')):'no trobada')+'</small>';
+    $('tabs').appendChild(d);
+  }
+}
+
+/* connexió */
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+const NAMES=['emqx','hivemq','mosquitto'];
+let clients=[];
+function connect(){
+  if(typeof mqtt==='undefined'){$('conn').textContent='No s\'ha pogut carregar la connexió. Revisa internet i recarrega.';return}
+  const B=BASE();
+  const upd=()=>{$('conn').textContent='Sala '+B.slice(5)+' · '+clients.map((c,i)=>NAMES[i]+(c.connected?' ✓':' ✗')).join(' · ')};
+  clients=BROKERS.map(url=>{
+    const c=mqtt.connect(url,{clientId:'hmc_'+uid(),clean:true,reconnectPeriod:3000,connectTimeout:8000,keepalive:20});
+    c.on('connect',()=>{c.subscribe([B+'/hb',B+'/evt'],{qos:0});upd()});
+    c.on('close',upd);c.on('error',()=>{});
+    c.on('message',(t,p)=>{let d=null;try{d=JSON.parse(p.toString())}catch(e){}if(!d)return;
+      if(t.endsWith('/hb')){tabs[d.id]={g:d.g,t:Date.now(),estat:d.estat||''};renderTabs();return}
+      const k=d.id+d.e+d.x;if(seen.has(k))return;seen.add(k);setTimeout(()=>seen.delete(k),4000);
+      if(d.e==='inici')log('Grup '+d.g+': comença '+d.x);
+      if(d.e==='fi')log('Grup '+d.g+': '+(d.x||'fase')+' acabada ✓');
+      if(d.e==='reset')log('Grup '+d.g+': esborrada');
+    });
+    return c;
+  });
+  upd();setInterval(upd,2000);setInterval(renderTabs,3000);renderTabs();
+}
+const seen=new Set();
+function send(o){
+  if(!clients.some(c=>c.connected)){alert('Sense connexió amb el servidor');return false}
+  o.m=uid();const s=JSON.stringify(o);
+  clients.forEach(c=>{if(c.connected)try{c.publish(BASE()+'/cmd',s,{qos:0})}catch(e){}});
+  return true;
+}
+
+/* botons de fases (es llegeixen del guió) */
+fetch('mobil/guio.json',{cache:'no-store'}).then(r=>r.json()).then(g=>{
+  for(const f of g.fases){
+    const row=document.createElement('div');row.className='row';
+    const mk=(label,grup)=>{const b=document.createElement('button');b.textContent=label;if(grup)b.className='sec';
+      b.onclick=()=>{if(send({cmd:'fase',fase:f.id,g:grup}))log('Enviada '+f.id+' → '+(grup?'grup '+grup:'tots'))};return b};
+    row.appendChild(mk('▶ '+f.nom+' · Tots',0));
+    [1,2,3].forEach(n=>row.appendChild(mk('G'+n,n)));
+    $('fases').appendChild(row);
+  }
+}).catch(()=>{$('fases').insertAdjacentHTML('beforeend','<p>No s\'ha pogut llegir mobil/guio.json</p>')});
+
+$('reset').onclick=()=>{if(confirm('Segur que vols esborrar el contingut de les 3 tablets?')&&send({cmd:'reset',g:0}))log('Reset enviat')};
+connect();
+</script>
+</body>
+</html>
