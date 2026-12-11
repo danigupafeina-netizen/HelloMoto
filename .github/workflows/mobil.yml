@@ -1,0 +1,55 @@
+name: Compilar app Mòbil de l'Àlex
+
+on:
+  push:
+    paths:
+      - 'android-missatges/**'
+      - 'mobil/**'
+      - '.github/workflows/mobil.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Copiar el guió, les fotos i els vídeos
+        run: |
+          mkdir -p android-missatges/app/src/main/assets android-missatges/app/src/main/res/drawable
+          cp -r mobil android-missatges/app/src/main/assets/mobil
+          rm -f android-missatges/app/src/main/assets/mobil/LLEGEIX.md
+          cp mobil/_icona.png android-missatges/app/src/main/res/drawable/ic_launcher.png
+          python3 -c "import json;json.load(open('mobil/guio.json'))" || (echo "::error::El fitxer mobil/guio.json té un error de format" && exit 1)
+
+      - name: Compilar l'APK
+        working-directory: android-missatges
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - run: cp android-missatges/app/build/outputs/apk/release/app-release.apk Mobil.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mobil-apk
+          path: Mobil.apk
+
+      - name: Publicar l'APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mobil
+          name: Mòbil de l'Àlex
+          body: Descarrega Mobil.apk des de cada tablet i instal·la-la.
+          files: Mobil.apk
+          make_latest: false
