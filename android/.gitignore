@@ -1,0 +1,7 @@
+.gradle/
+build/
+app/build/
+local.properties
+# Los copia GitHub Actions desde la raíz del repositorio
+app/src/main/res/raw/
+app/src/main/res/drawable/ic_launcher.png
